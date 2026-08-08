@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वर्मा ट्रेडर्स | बिल्डिंग मटेरियल</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #1a252c; --secondary: #f39c12; --light: #f4f4f4; --dark: #333; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--light); color: var(--dark); }
+        
+        /* Header & Navigation */
+        header { background: var(--primary); color: white; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .logo-section { display: flex; align-items: center; gap: 15px; }
+        .logo-section img { width: 60px; height: 60px; border-radius: 8px; background: white; padding: 5px; }
+        .shop-info h1 { margin: 0; font-size: 2em; color: var(--secondary); letter-spacing: 1px; }
+        .shop-info p { margin: 5px 0 0; font-size: 1.1em; color: #ccc; }
+        
+        .contact-header { text-align: right; }
+        .contact-header p { margin: 5px 0; font-size: 1.1em; font-weight: bold; }
+        .admin-btn { background: #e74c3c; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .admin-btn:hover { background: #c0392b; }
+
+        /* Banner */
+        .banner { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1541888081643-eb643c72b22f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover; color: white; text-align: center; padding: 80px 20px; }
+        .banner h2 { font-size: 3em; margin: 0; color: var(--secondary); text-shadow: 2px 2px 4px #000; }
+        .banner p { font-size: 1.5em; margin-top: 15px; }
+
+        /* Products Grid */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .section-title { text-align: center; font-size: 2.5em; margin-bottom: 40px; color: var(--primary); border-bottom: 3px solid var(--secondary); display: inline-block; padding-bottom: 10px; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; }
+        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; text-align: center; padding-bottom: 20px; border-top: 5px solid var(--secondary); }
+        .product-card:hover { transform: translateY(-10px); }
+        .product-icon { font-size: 4em; color: #7f8c8d; margin: 20px 0; }
+        .product-name { font-size: 1.5em; font-weight: bold; margin: 10px 0; color: var(--primary); }
+        .product-price { font-size: 1.8em; color: #27ae60; font-weight: bold; margin: 10px 0; }
+        .order-btn { background: var(--secondary); color: white; border: none; padding: 10px 25px; font-size: 1.1em; border-radius: 25px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .order-btn:hover { background: #d68910; }
+
+        /* Admin Modal (Hidden by default) */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .close-modal { font-size: 1.5em; cursor: pointer; color: #e74c3c; }
+        
+        .admin-form-group { margin-bottom: 15px; }
+        .admin-form-group label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .admin-form-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .save-btn { background: #27ae60; color: white; border: none; padding: 12px 20px; width: 100%; font-size: 1.2em; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+
+        .admin-product-list { margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px; }
+        .admin-product-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .delete-btn { background: #e74c3c; color: white; border: none; padding: 5px 15px; cursor: pointer; border-radius: 3px; }
+
+        footer { background: var(--primary); color: white; text-align: center; padding: 20px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo-section">
+            <!-- यहाँ हमने आपका बनाया हुआ लोगो लगाया है -->
+            <img src="watermarked_img_14639840975643833750.png" alt="Verma Traders Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2237/2237934.png'">
+            <div class="shop-info">
+                <h1 id="display-shop-name">वर्मा ट्रेडर्स</h1>
+                <p id="display-owner-name">प्रोप्राइटर: संतोष कुमार वर्मा</p>
+            </div>
+        </div>
+        <div class="contact-header">
+            <p><i class="fas fa-phone-alt"></i> <span id="display-phone1">9838182891</span></p>
+            <p><i class="fas fa-phone-alt"></i> <span id="display-phone2">9839526510</span></p>
+            <button class="admin-btn" onclick="openAdmin()"><i class="fas fa-cogs"></i> एडमिन पैनल</button>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h2>हर निर्माण की मजबूत बुनियाद</h2>
+        <p>सरिया, सीमेंट, गिट्टी, बालू और केमिकल का थोक व फुटकर विक्रेता</p>
+    </div>
+
+    <!-- Products Section -->
+    <div class="container">
+        <div style="text-align: center;">
+            <h2 class="section-title">हमारे प्रोडक्ट्स और आज के ताज़ा रेट</h2>
+        </div>
+        <div class="product-grid" id="product-container">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 <span id="footer-shop-name">वर्मा ट्रेडर्स</span>. सभी अधिकार सुरक्षित।</p>
+    </footer>
+
+    <!-- ADMIN PANEL MODAL -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-tools"></i> एडमिन पैनल (डेटा अपडेट करें)</h2>
+                <span class="close-modal" onclick="closeAdmin()">&times;</span>
+            </div>
+            
+            <h3>दुकान की जानकारी बदलें</h3>
+            <div class="admin-form-group">
+                <label>दुकान का नाम:</label>
+                <input type="text" id="admin-shop-name">
+            </div>
+            <div class="admin-form-group">
+                <label>मालिक का नाम:</label>
+                <input type="text" id="admin-owner-name">
+            </div>
+            <div class="admin-form-group">
+                <label>मोबाइल नंबर 1:</label>
+                <input type="text" id="admin-phone1">
+            </div>
+            <div class="admin-form-group">
+                <label>मोबाइल नंबर 2:</label>
+                <input type="text" id="admin-phone2">
+            </div>
+            
+            <hr style="margin: 20px 0; border: 1px solid #eee;">
+            
+            <h3>नया सामान (Product) जोड़ें</h3>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <input type="text" id="new-prod-name" placeholder="सामान का नाम (जैसे: ACC सीमेंट)" style="flex: 2; padding: 10px;">
+                <input type="text" id="new-prod-price" placeholder="दाम (जैसे: ₹380/बोरी)" style="flex: 1; padding: 10px;">
+                <button onclick="addProduct()" style="background:#3498db; color:white; border:none; padding:10px 20px; cursor:pointer;">जोड़ें</button>
+            </div>
+
+            <div class="admin-product-list" id="admin-product-list">
+                <!-- Admin product list here -->
+            </div>
+
+            <button class="save-btn" onclick="saveAllChanges()">डेटा सेव करें (Save Changes)</button>
+        </div>
+    </div>
+
+    <!-- JavaScript For Admin Panel & Logic -->
+    <script>
+        // डिफ़ॉल्ट डेटा (अगर पहली बार वेबसाइट खुल रही है)
+        const defaultData = {
+            shopName: "वर्मा ट्रेडर्स",
+            ownerName: "प्रोप्राइटर: संतोष कुमार वर्मा",
+            phone1: "9829182891",
+            phone2: "9839526510",
+            products: [
+                { id: 1, name: "अल्ट्राटेक सीमेंट", price: "₹380 / बोरी", icon: "fa-cubes" },
+                { id: 2, name: "टाटा टिस्कॉन सरिया", price: "₹85 / किलो", icon: "fa-bars" },
+                { id: 3, name: "सफ़ेद बालू / मोरंग", price: "₹45 / घन फुट", icon: "fa-mountain" },
+                { id: 4, name: "वाटरप्रूफिंग केमिकल", price: "₹150 / लीटर", icon: "fa-tint" },
+                { id: 5, name: "गिट्टी (Aggregate)", price: "₹50 / घन फुट", icon: "fa-th" }
+            ]
+        };
+
+        // डेटा लोड करना
+        let storeData = JSON.parse(localStorage.getItem('vermaTradersData')) || defaultData;
+
+        function renderWebsite() {
+            // Header Update
+            document.getElementById('display-shop-name').innerText = storeData.shopName;
+            document.getElementById('footer-shop-name').innerText = storeData.shopName;
+            document.getElementById('display-owner-name').innerText = storeData.ownerName;
+            document.getElementById('display-phone1').innerText = storeData.phone1;
+            document.getElementById('display-phone2').innerText = storeData.phone2;
+
+            // Products Update
+            const productContainer = document.getElementById('product-container');
+            productContainer.innerHTML = '';
+            
+            storeData.products.forEach(prod => {
+                const iconClass = prod.icon || "fa-box";
+                productContainer.innerHTML += `
+                    <div class="product-card">
+                        <i class="fas ${iconClass} product-icon"></i>
+                        <div class="product-name">${prod.name}</div>
+                        <div class="product-price">${prod.price}</div>
+                        <a href="tel:${storeData.phone1}">
+                            <button class="order-btn"><i class="fas fa-phone"></i> कॉल करके ऑर्डर करें</button>
+                        </a>
+                    </div>
+                `;
+            });
+        }
+
+        // Admin Panel Functions
+        function openAdmin() {
+            // पासवर्ड सिक्योरिटी (ताकि कोई और चेंज न कर दे)
+            let pass = prompt("एडमिन पैनल खोलने के लिए पासवर्ड डालें (पासवर्ड है: admin123):");
+            if (pass === "admin123") {
+                document.getElementById('adminModal').style.display = 'flex';
+                // Fill inputs
+                document.getElementById('admin-shop-name').value = storeData.shopName;
+                document.getElementById('admin-owner-name').value = storeData.ownerName;
+                document.getElementById('admin-phone1').value = storeData.phone1;
+                document.getElementById('admin-phone2').value = storeData.phone2;
+                renderAdminProducts();
+            } else {
+                alert("गलत पासवर्ड!");
+            }
+        }
+
+        function closeAdmin() {
+            document.getElementById('adminModal').style.display = 'none';
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = '<h4>मौजूदा सामान (यहाँ से डिलीट करें)</h4>';
+            storeData.products.forEach(prod => {
+                list.innerHTML += `
+                    <div class="admin-product-item">
+                        <span><strong>${prod.name}</strong> - ${prod.price}</span>
+                        <button class="delete-btn" onclick="deleteProduct(${prod.id})"><i class="fas fa-trash"></i> हटाएं</button>
+                    </div>
+                `;
+            });
+        }
+
+        function addProduct() {
+            const name = document.getElementById('new-prod-name').value;
+            const price = document.getElementById('new-prod-price').value;
+            if (name && price) {
+                const newId = storeData.products.length ? storeData.products[storeData.products.length - 1].id + 1 : 1;
+                storeData.products.push({ id: newId, name: name, price: price, icon: "fa-box-open" });
+                document.getElementById('new-prod-name').value = '';
+                document.getElementById('new-prod-price').value = '';
+                renderAdminProducts();
+            } else {
+                alert("कृपया सामान का नाम और दाम दोनों लिखें!");
+            }
+        }
+
+        function deleteProduct(id) {
+            storeData.products = storeData.products.filter(p => p.id !== id);
+            renderAdminProducts();
+        }
+
+        function saveAllChanges() {
+            storeData.shopName = document.getElementById('admin-shop-name').value;
+            storeData.ownerName = document.getElementById('admin-owner-name').value;
+            storeData.phone1 = document.getElementById('admin-phone1').value;
+            storeData.phone2 = document.getElementById('admin-phone2').value;
+            
+            // Save to Local Storage
+            localStorage.setItem('vermaTradersData', JSON.stringify(storeData));
+            
+            renderWebsite();
+            closeAdmin();
+            alert("बधाई हो! आपकी वेबसाइट का डेटा सफलतापूर्वक अपडेट हो गया है।");
+        }
+
+        // Initialize App
+        renderWebsite();
+    </script>
+</body>
+</html>
